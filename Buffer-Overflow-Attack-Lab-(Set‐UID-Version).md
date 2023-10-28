@@ -113,6 +113,8 @@ First we have to find  out the difference b/w ebp and buffer using  the debugger
 
 ![image](https://github.com/udayk01/Secure_Coding/assets/52235763/4564c373-14d1-463a-b24a-f3fd35bd3255)
 
+Rather than placing the shellcode at the start, we put it at the end of the malicious file and aim to manipulate the return address. We don't know the exact buffer size, which is typically 100-200 bytes, so we use a for loop to scatter multiple return addresses throughout the buffer. This increases the chances of hitting the correct return address, redirecting program execution to a NOP sled or shellcode and exploiting the vulnerability.
+
 
 
 
