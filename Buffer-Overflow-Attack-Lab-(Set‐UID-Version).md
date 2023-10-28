@@ -105,6 +105,17 @@ First we have to find  out the difference b/w ebp and buffer using  the debugger
 
 • After running  "stack-L1" with the "badfile" as input, it appears that the exploit was successful.  gained root privileges, as indicated by the "id" command output
 
+# Task-4
+
+## Launching Attack without Knowing Buffer Size (Level 2)
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/c003634b-9f5a-493c-8cc5-4ec7e235bd42)
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/4564c373-14d1-463a-b24a-f3fd35bd3255)
+
+
+
+
 
 
 
