@@ -18,7 +18,7 @@ Configuring /bin/sh.
 
 ## Invoking the shellcode.
 
-![image](https://github.com/udayk01/Secure_Coding/assets/52235763/8632b741-b5f0-48bf-9bb3-eec2c3470fdc)
+![Screenshot 2023-10-28 223127](https://github.com/udayk01/Secure_Coding/assets/52235763/44af9bfd-6b9f-4f69-b5a6-8f3b87fef541)
 
 • By running  the program, it executes the shellcode from the buffer.
 
