@@ -1,3 +1,7 @@
+K P Uday Krishna
+
+CB.SC.P2CYS23012
+
 # Environment Setup
 ## Turning Off Countermeasures
 
@@ -25,6 +29,86 @@ Configuring /bin/sh.
 • It launches a new command shell (/bin/sh).
 
 • The -z execstack option allows code execution from the stack
+
+# TASK-2
+## Understanding the Vulnerable program
+
+```
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+/* Changing this size will change the layout of the stack.
+* Instructors can change this value each year, so students
+* won’t be able to use the solutions from the past. */
+#ifndef BUF_SIZE
+#define BUF_SIZE 100
+#endif
+int bof(char *str)
+{
+char buffer[BUF_SIZE];
+/* The following statement has a buffer overflow problem */
+strcpy(buffer, str);
+return 1;
+}
+int main(int argc, char **argv)
+{
+char str[517];
+FILE *badfile;
+badfile = fopen("badfile", "r");
+fread(str, sizeof(char), 517, badfile);
+bof(str);
+printf("Returned Properly\n");
+return 1;
+}
+```
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/11bde6c9-3615-4dae-9a94-8ee211c1808c)
+
+• The program "stack.c" is compiled with stack protection disabled and made executable from the stack.
+
+• The program is executed, but it doesn't receive any input  and exits normally.
+
+• The program permissions are changed to be owned by root and set as Set-UID.
+
+• When the program is executed again, it still doesn't receive any input.
+
+• Can’t exploited the buffer overflow vulnerability in the program, so it currently doesn't perform any unauthorized actions.
+
+# TASK-3
+
+## Launching Attack on 32-bit Program (Level 1)
+
+gdb stack-L1-dbg
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/da44c87f-f678-4e7b-b9ef-420c01c65451)
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/b15367df-01e8-4137-914d-37f576db59ef)
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/48689fba-fe45-4e93-ab81-3a4941c1def6)
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/543fc600-4785-4a2e-b9e3-e21d611b2033)
+
+gedit exploit.py
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/b36e57dd-e731-48cd-a7d1-3d5a84fac931)
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/1d832f30-d015-4751-a6ff-b80c9b01d144)
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/3227d163-5ac3-4a4d-8b1a-a000d928d06b)
+
+First we have to find  out the difference b/w ebp and buffer using  the debugger .That value was 108 . this offset value we can the difference b/w the return address and the beginning of the buffer ie  108 +4 = 112 (that is where return address). The value of the return address Should help us to jump into nops region b/w the shellcode and the return address.so we fill that space with nops and we will be able to arrive at our shell code.so the return should be a value which is greater than ebp . 
+
+• The goal was to execute "stack-L1" with the "badfile" as input. 
+
+• The buffer overflow vulnerability in "stack-L1" is expected to overwrite the return address with the address of the shellcode in the "badfile." 
+
+• This should lead to the execution of the shellcode, giving you a root shell.
+
+• After running  "stack-L1" with the "badfile" as input, it appears that the exploit was successful.  gained root privileges, as indicated by the "id" command output
+
+
+
+
+
 
 
 
