@@ -231,6 +231,25 @@ Now we run the bruteforce.sh, it runs repeatedly. After 6 minutes 43 sec I final
 
 ![image](https://github.com/udayk01/Secure_Coding/assets/52235763/436db94c-42a8-482e-a244-9699b5f008a7)
 
+# TASK-9 Experimenting with Other Countermeasures
+
+## a- Turn on the StackGuard Protection
+
+Now compiling the stack.c without the -fno-stack-protector
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/a36c763f-a20a-47ca-9c47-ca506816b716)
+
+Because the stack guard protection was turned on, we got an error.
+
+## b- Turn on the Non-executable Stack Protection
+
+After removing the ‘ -z execstack ’ command from the make file, the make was ran again and a32.out and a64.out was generated. 
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/f6ac88cb-b589-4c3f-9630-580126286cdd)
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/f9c953ab-2324-43d2-99db-ca54d2383bc8)
+
+The -z execstack option is often used when testing buffer overflow exploits, especially if you need to execute shellcode on the stack
 
 
 
