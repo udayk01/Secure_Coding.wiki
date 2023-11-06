@@ -237,6 +237,8 @@ Now we run the bruteforce.sh, it runs repeatedly. After 6 minutes 43 sec I final
 
 Now compiling the stack.c without the -fno-stack-protector
 
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/8774d7bd-f584-4500-804b-c7a1a7f94ee7)
+
 ![image](https://github.com/udayk01/Secure_Coding/assets/52235763/a36c763f-a20a-47ca-9c47-ca506816b716)
 
 Because the stack guard protection was turned on, we got an error.
