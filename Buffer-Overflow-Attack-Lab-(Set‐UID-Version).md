@@ -210,7 +210,26 @@ content[offset:offset + L] = (ret).to_bytes(L,byteorder='little')
 with open('badfile', 'wb') as f:
   f.write(content)
 ```
+
 ![image](https://github.com/udayk01/Secure_Coding/assets/52235763/9d8eee7e-4a1e-46f9-b771-5576b111b83f)
+
+I am able to get the root access in level 1
+
+# TASK-8
+
+## Defeating Address Randomization
+
+On 32-bit Linux machines, stacks only have 19 bits of entropy, which means the stack base address can have 2^19 = 524; 288 possibilities. This number is not that high and can be exhausted easily with the brute-force approach.
+
+First we set va_space to 2
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/b0dc75ac-b9c8-4867-bf8f-bf21856bf55b)
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/bfe3f54d-7bf7-4db5-84be-ab3acc956a14)
+
+Now we run the bruteforce.sh, it runs repeatedly. After 6 minutes 43 sec I finally succeeded to find the address and was able to get the root shell access.
+
+
 
 
 
