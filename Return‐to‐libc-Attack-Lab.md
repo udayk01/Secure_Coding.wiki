@@ -39,5 +39,29 @@ We create a badfile using **touch badfile** command, and start the GDB in quiet 
 
 ![image](https://github.com/udayk01/Secure_Coding/assets/52235763/889c0a1a-6332-4427-8ec3-cfe41659de65)
 
- 
- 
+#TASK 2 -  Putting the shell string in the memory
+
+We create an environment variable MYSHELL
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/c60ac392-28a3-4aa1-8d52-5d10c5711ed7)
+
+```
+void main(){ 
+  char* shell = (char *) getenv("MYSHELL"); 
+  if (shell) 
+    printf("%x\n", (unsigned int)shell); 
+}
+```
+On compiling and running the above program, we get the address of /bin/sh.
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/0bed7480-c3df-4608-8eec-be9d38e2af8b)
+
+We create printenv.c and compile using  **gcc -32 -g printenv.c -o printenv**
+
+-m32 because vulnerable program **retlib** is a 32-bit program, hence the address of **MYSHELL** env variable should also correspond to a 32-bit program.
+
+-g used to en able the debugging symbols for GDB
+   
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/58de99da-a2ff-4896-b352-1218b156135e)
+
+Since we disabled Address Space Randomization executing the same program multiple times gives the same result
