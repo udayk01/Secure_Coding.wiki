@@ -88,11 +88,20 @@ gedit exploit.py
 
 ![image](https://github.com/udayk01/Secure_Coding/assets/52235763/df36b741-ef08-4386-9940-3d48c446860d)
 
-After editing the **exploit.py**, we construct the badfile sand execute the ./retlib program.
+After editing the **exploit.py**, we construct the badfile sand execute the **./retlib** program.
 
 ![image](https://github.com/udayk01/Secure_Coding/assets/52235763/6f198275-a0b6-4c5c-8b1d-de8570d1a3a2)
 
+## Attack variation 1
+
 ![image](https://github.com/udayk01/Secure_Coding/assets/52235763/42c58826-fd0c-40ac-aa4e-10421d4ed49d)
+
+When the address of the **exit** function is commented from the badfile, we can observe that when the program is terminating, a segmentation fault happened, because the Return Address of the next program was not available
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/c2b6d791-3afa-45cc-958f-66775b780d5d)
+
+## Attack variation 2
+
 
 
 
