@@ -35,11 +35,11 @@ We create a badfile using **touch badfile** command, and start the GDB in quiet 
 
 ![image](https://github.com/udayk01/Secure_Coding/assets/52235763/c59864dd-7c59-4bd1-b8b2-c50fc56b360e)
 
-![image](https://github.com/udayk01/Secure_Coding/assets/52235763/3a615f11-db03-48a3-b11a-91c1335ce057)
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/39a06251-e17c-416a-a955-248ebcb93e1d)
 
-![image](https://github.com/udayk01/Secure_Coding/assets/52235763/889c0a1a-6332-4427-8ec3-cfe41659de65)
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/f151deae-a42a-4f85-b241-599ae85d2bde)
 
-#TASK 2 -  Putting the shell string in the memory
+# TASK 2 -  Putting the shell string in the memory
 
 We create an environment variable MYSHELL
 
@@ -54,14 +54,45 @@ void main(){
 ```
 On compiling and running the above program, we get the address of /bin/sh.
 
-![image](https://github.com/udayk01/Secure_Coding/assets/52235763/0bed7480-c3df-4608-8eec-be9d38e2af8b)
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/807d95d8-f77c-4a4c-a460-d3b83c7efa9b)
 
 We create printenv.c and compile using  **gcc -32 -g printenv.c -o printenv**
 
 -m32 because vulnerable program **retlib** is a 32-bit program, hence the address of **MYSHELL** env variable should also correspond to a 32-bit program.
 
 -g used to en able the debugging symbols for GDB
-   
-![image](https://github.com/udayk01/Secure_Coding/assets/52235763/58de99da-a2ff-4896-b352-1218b156135e)
 
 Since we disabled Address Space Randomization executing the same program multiple times gives the same result
+
+# TASK 3 - Launching the attack
+
+system - 0xf7e0b370
+
+exit - 0xf7dfded0
+
+env var address - 0xffffd3b8
+
+We open gdb using command **gdb -wq retlib_dbg**
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/fb19acbb-22e4-4923-a1bf-973d7db906c9)
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/ca64c834-4f43-4f3c-9680-d3330f4b7d79)
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/fbbf5f14-b921-476a-9b37-4817ccfa4086)
+
+Position of EBP pointer is obtained. We use this as the start of the attacker code, and increment 4 bytes to place each of the required system calls sand the appropriate arguments.
+
+``` 
+gedit exploit.py 
+```
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/df36b741-ef08-4386-9940-3d48c446860d)
+
+After editing the **exploit.py**, we construct the badfile sand execute the ./retlib program.
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/6f198275-a0b6-4c5c-8b1d-de8570d1a3a2)
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/42c58826-fd0c-40ac-aa4e-10421d4ed49d)
+
+
+
