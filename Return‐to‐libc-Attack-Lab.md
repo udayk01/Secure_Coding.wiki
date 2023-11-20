@@ -102,6 +102,13 @@ When the address of the **exit** function is commented from the badfile, we can 
 
 ## Attack variation 2
 
+When length of the program name is changed the offsets for the **/bin/sh** calculated and constructed in the **badfile** gets changed and hence when the program tries to move to the particular instruction, it shows command not found message.
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/62062ae6-de99-481b-ba52-e96d5c4fb3a7)
+
+![image](https://github.com/udayk01/Secure_Coding/assets/52235763/ff435054-6090-4b82-a985-e0d99b45d516)
+
+
 
 
 
