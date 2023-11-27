@@ -157,12 +157,6 @@ sys.stdout.buffer.write(content)
 
 Here I have put the start  value as 100 and return address rbp.
 
-# TASK-6
-
-## Launching Attack on 64-bit Program (Level 4)
-
-
-
 # TASK-7
 
 ## Defeating dash’s Countermeasure
